@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hyperloom grain monitoring</title>
+<meta name="description" content="Hyperloom designs sensors for industrial monitoring and logistics. Coming soon: grain monitoring for bins, piles, warehouses and barges.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Hyperloom: the logo's split plate is the layout device; corn yellow only means grain; cobalt only means signal and river */
+:root{color-scheme:light;--ink:#111;--paper:#fff;--corn:#f4b824;--blue:#2340ff;--g:clamp(150px,13vw,200px);--pad:clamp(18px,3.4vw,52px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:250;font-stretch:108%;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(33px,4.3vw,62px)}
+.name{display:table;background:#111;color:#fff;font-weight:800;font-stretch:112%;font-size:clamp(20px,1.75vw,26px);line-height:1;letter-spacing:0;padding:12px 18px;margin-bottom:clamp(18px,1.9vw,28px)}#worth .name,#quote .name,#barges .name{background:#fff;color:#111}#barges .name{color:var(--blue)}
+p{margin:0;max-width:60ch;text-wrap:pretty}a{color:inherit}img,svg{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--ink);color:#fff;font:700 16px/1 Archivo,Arial,sans-serif;font-stretch:108%;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn:hover{background:#fff;color:#111}.lnk{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{position:relative;padding:clamp(64px,8vw,128px) calc(var(--g) + 84px) clamp(64px,8vw,128px) var(--pad)}
+.art{position:relative}.art img{width:100%;height:auto}.art>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:1099px){section{padding-right:var(--pad)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+nav{position:sticky;top:0;z-index:6;background:#fff;display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);padding:12px var(--pad);height:72px}
+nav img{height:52px;width:auto}nav a{text-decoration:none;font-weight:600;font-size:15px}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav .logo{margin-right:auto;flex:none}nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+nav a{white-space:nowrap}@media(max-width:1300px){nav{gap:16px}nav img{height:44px}nav a{font-size:14px}}@media(max-width:1060px){nav a:not(.logo):not(.btn){display:none}nav img{height:36px}}
+</style>
+<a class="skip" href="#why">Skip to content</a>
+<nav aria-label="Main"><a class="logo" href="#top" aria-label="Hyperloom Technologies, home"><img src="img/logo.png" width="1200" height="303" alt="Hyperloom Technologies"></a>
+<a href="#why">Why Hyperloom</a><a href="#bins">Grain bins</a><a href="#piles">Grain piles</a><a href="#warehouses">Warehouses</a><a href="#barges">Barges</a><a href="#dashboard">Dashboard</a><a href="#product">Product</a><a class="btn" href="#quote">Request a quote</a></nav>
+<main id="top">
+<style>
+main{position:relative}
+.hero{position:relative;margin:0 var(--pad) clamp(40px,4vw,60px);border:7px solid var(--ink);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--g) * 2 - var(--pad) - 23px);min-height:min(calc(100svh - 104px),860px)}
+.say{background:var(--ink);color:#fff;padding:clamp(28px,4.6vw,76px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h1{font-size:clamp(38px,5.7vw,92px);font-weight:200;line-height:1.02;max-width:9.4em}
+.say p{font-size:clamp(17px,1.35vw,20px);max-width:46ch}.acts{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:28px}
+.say .btn{background:#fff;color:#111;border-color:#fff}.say .btn:hover{background:#111;color:#fff}
+.show{position:relative}
+.show img{position:absolute;top:4%;height:63%;width:auto;max-width:none;left:50%;transform:translateX(-37.23%)}
+.tag{position:absolute;bottom:-.86em;left:clamp(24px,7vw,120px);background:#fff;padding:0 16px;font-weight:600;font-size:clamp(14px,1.2vw,17px);letter-spacing:.02em;max-width:calc(100% - 48px)}
+/* the cable */
+.cable{position:absolute;z-index:4;width:8px;margin-left:-4px;background:linear-gradient(90deg,#000,#4a4a4a 34%,#111 70%);box-shadow:0 0 0 1px rgba(255,255,255,.28);pointer-events:none}
+.cable img{position:absolute;top:100%;left:50%;width:52px;max-width:none;height:auto;transform:translate(-50%,-2px)}
+@media(max-width:1099px){.hero{grid-template-columns:1fr;min-height:0}.show{height:430px}.show img{height:270px;top:20px}.cable img{width:26px}.cable{width:5px;margin-left:-2.5px}.hero h1{max-width:none}.say{gap:56px}}
+</style>
+<div class="hero"><div class="say"><h1>We design sensors for industrial monitoring and logistics.</h1>
+<div><p>Our grain monitor is coming soon. Get an early alert when stored grain starts to turn, while there is still time to act, from a system designed to cost less than grain cables.</p>
+<div class="acts"><a class="btn" href="#quote">Request a quote</a><a class="lnk" href="#why">See how it compares</a></div></div></div>
+<div class="show"><img id="gw" src="img/gateway.webp" width="330" height="907" alt="Hyperloom gateway: a grey weatherproof box with a solar panel on its face, a short antenna on top and a cable leaving the bottom"></div>
+<p class="tag">Early design, shown before release</p></div>
+<div class="cable" id="cable" aria-hidden="true"><img src="img/probe.webp" width="156" height="480" alt=""></div>
+
+<style>
+.lede{font-size:clamp(18px,1.4vw,21px)}
+.top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 56px;align-items:end;margin-bottom:clamp(20px,3vw,40px)}.top div{display:grid;gap:12px;justify-items:start}.in.four{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.plate{position:relative;border:6px solid currentColor;padding:14px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);margin-top:clamp(36px,5vw,72px)}
+.plate.solo{grid-template-columns:1fr}
+.in{margin:0;background:var(--ink);color:#fff;padding:clamp(22px,2.6vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 32px}
+.in dt{font-weight:200;font-stretch:108%;font-size:clamp(28px,2.4vw,38px);line-height:1.1;letter-spacing:-.01em}.in dd{margin:10px 0 0;font-size:15.5px;line-height:1.45;max-width:32ch}
+.opt{padding:clamp(22px,2.6vw,40px);display:grid;gap:10px;align-content:start}.opt b{font-weight:850;font-stretch:112%;font-size:clamp(26px,2.3vw,36px);line-height:1.1;letter-spacing:-.015em}.opt p{font-size:15.5px;line-height:1.45}
+.cap{position:absolute;bottom:-.95em;right:clamp(16px,4vw,60px);background:var(--bg,#fff);padding:0 14px;font-weight:600;font-size:15px;max-width:calc(100% - 32px)}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:15.5px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}.switch span{flex:none;width:50px;height:28px;border:3px solid #111;position:relative;background:#fff}.switch span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:#111;transition:transform .2s}
+.switch input:checked+span{background:var(--blue)}.switch input:checked+span::after{transform:translateX(22px);background:#fff}.switch input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.art .radar{position:absolute;inset:0}.radar{opacity:0;transition:opacity .3s}.radar.on{opacity:1}
+@media(max-width:900px){.top,.plate{grid-template-columns:1fr}}
+</style>
+<style>
+.src{font-size:14px;display:inline-block;padding:6px 0;text-underline-offset:3px;opacity:.85}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:8px}figure{margin:0;display:grid;gap:14px;align-content:start}figure img{width:100%;height:auto}figure h3{margin:0;font-weight:800;font-stretch:110%;font-size:clamp(21px,1.8vw,27px);line-height:1.15}figcaption{display:grid;gap:8px}
+.vs{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:clamp(40px,5vw,72px);font-size:17px;line-height:1.45}.vs th,.vs td{text-align:left;vertical-align:top;padding:18px 22px;width:38%}.vs th:first-child{width:22%}.vs tbody th{font-weight:600;padding-left:0}.vs thead th{font-weight:800;font-stretch:110%;font-size:20px;border-bottom:6px solid #111}.vs tbody tr>*{border-bottom:1px solid #bbb}.vs td:last-child,.vs thead th:last-child{background:#111;color:#fff;border-color:#444}.vs thead th:last-child{border-bottom-color:#111}
+.fair{margin-top:26px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.vs thead{display:none}.vs tr{display:grid;margin-bottom:22px}.vs tbody th,.vs td{width:auto;padding:12px 14px}.vs tbody th{padding-left:0;font-weight:800;font-size:19px;border:0}.vs td::before{content:attr(data-l);display:block;font-weight:700;font-size:14px}}
+</style>
+<section id="why"><div class="top"><h2><span class="name">Why Hyperloom</span>Find trouble weeks sooner, without a bin full of cables.</h2><div><p class="lede">Grain insulates itself so well that a cable only feels the heat right beside it. Spoiling grain also gives off CO₂, and that reaches the air above, where one probe can pick it up.</p></div></div>
+<div class="pair"><figure><img src="img/why-cable.svg" width="1200" height="1010" loading="lazy" alt="Cutaway drawing of a grain bin with two temperature cables. Heat from a hot spot in the middle has not reached the sensors on either cable. A close-up shows one sensor on a cable among corn kernels."><figcaption><h3>Cables wait for heat to reach them</h3><p>Three feet from a hot spot, a cable sensor can take about five weeks to show a rise worth acting on. At six feet it may show nothing at all.</p><a class="src" href="https://www.world-grain.com/articles/17894-grain-operations-catching-spoilage-with-temperature-sensors">Source: computer model, World Grain, 2022</a></figcaption></figure>
+<figure><img src="img/why-air.svg" width="1200" height="1010" loading="lazy" alt="Cutaway drawing of the same bin with Hyperloom. Carbon dioxide from the hot spot rises through the corn into the air above, where the probe hangs. A close-up shows the probe with carbon dioxide around it."><figcaption><h3>Hyperloom reads the air above</h3><p>In tests on 20 silos, CO₂ sensing usually found spoilage three to five weeks sooner than sight, smell or temperature did. Those tests used other CO₂ sensors, not Hyperloom.</p><a class="src" href="https://world-grain.com/articles/10238-monitoring-co2-in-stored-grain">Source: research summary, World Grain, 2016</a></figcaption></figure></div>
+<table class="vs"><thead><tr><th scope="col"><span class="skip">What to compare</span></th><th scope="col">Grain cables</th><th scope="col">Hyperloom</th></tr></thead><tbody>
+<tr><th scope="row">Cost</th><td data-l="Grain cables">About $2,000 to $5,000 a bin for equipment, with labor extra on some quotes. Sources: <a href="https://www.farmprogress.com/farming-equipment/grain-temp-monitoring-not-out-of-reach">Farm Progress</a>, <a href="https://www.manleyfarms.com/blog/grain-bin-monitoring/">Manley Farms</a></td><td data-l="Hyperloom">Designed to cost less. One gateway and one probe in place of a set of cables.</td></tr>
+<tr><th scope="row">Fitting</th><td data-l="Grain cables">Several cables hung from the roof before the grain goes in</td><td data-l="Hyperloom">Fitted from outside, with nothing left in the grain</td></tr>
+<tr><th scope="row">What it tells you</th><td data-l="Grain cables">The temperature of the grain beside each sensor</td><td data-l="Hyperloom">CO₂, temperature and humidity in the air above, with radar inventory as an option</td></tr></tbody></table>
+<p class="fair">CO₂ tells you that something is wrong, not exactly where. If you already have cables, keep them: <a href="https://engineering.purdue.edu/ABE/people/Papers/klein.ileleji.1/hotspot">Purdue researchers</a> recommend using CO₂ sensing alongside them.</p></section>
+
+<style>
+#worth{background:#111;color:#fff;--bg:#111}#worth :focus-visible{outline-color:#8b9aff}
+.calc{border:6px solid #fff;padding:14px;display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(24px,3vw,44px)}.ins{padding:clamp(20px,2.6vw,40px);display:grid;gap:26px;align-content:center}.ins label{display:grid;gap:4px;font-weight:600}.ins output{font-weight:250;font-size:clamp(28px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em}
+.ins input{appearance:none;width:100%;height:44px;background:linear-gradient(#fff,#fff) center/100% 3px no-repeat;margin:0;cursor:pointer}.ins input::-webkit-slider-thumb{appearance:none;width:26px;height:34px;background:var(--corn);border:0}.ins input::-moz-range-thumb{width:26px;height:34px;background:var(--corn);border:0;border-radius:0}
+.outs{background:#fff;color:#111;padding:clamp(20px,2.6vw,40px);display:grid;gap:22px;align-content:center}.outs b{display:block;font-weight:850;font-stretch:112%;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.03em}.outs p{font-size:17px}.outs .big{font-size:19px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+</style>
+<section id="worth"><div class="top"><h2><span class="name">Cost of spoilage</span>What would one bad spot cost you?</h2><div><p class="lede">Put in your own numbers. Then weigh the result against the price of finding out early.</p></div></div>
+<div class="calc"><div class="ins"><label for="c-b">Grain in store<output id="o-b" for="c-b">30,000 bushels</output><input type="range" id="c-b" min="5000" max="500000" step="5000" value="30000"></label><label for="c-p">Price per bushel<output id="o-p" for="c-p">$4.00</output><input type="range" id="c-p" min="2" max="14" step="0.25" value="4"></label><label for="c-l">Share lost or badly discounted<output id="o-l" for="c-l">5%</output><input type="range" id="c-l" min="1" max="30" step="1" value="5"></label></div>
+<div class="outs" aria-live="polite"><p class="big"><b id="o-c">$6,000</b> lost on one storage</p><p id="o-t">That is out of $120,000 of grain. Every 1% you save is worth $1,200.</p></div></div>
+<p class="fair">This is simple arithmetic on your numbers, not a promise of savings.</p></section>
+
+<section id="bins"><div class="top"><h2><span class="name">Grain bins</span>Fix it while it is still a small problem.</h2><div><p class="lede">When CO₂ starts to climb, you get an alert. You can run the fans, core the bin or sell that grain first, before a hot spot becomes a dock at the elevator. Good grain also means fewer reasons to climb in: clearing spoiled grain is the <a href="https://ag.purdue.edu/news/2021/05/purdue-team-brings-awareness-to-grain-entrapment-dangers.html">leading activity behind entrapments</a>.</p>
+<a class="lnk" href="#quote">Request a quote for bins and silos</a></div></div>
+<div class="art"><img src="img/bins.svg" width="1800" height="1200" alt="Cutaway drawing of a grain bin. The gateway sits on the roof beside the lid and the probe hangs on its cable in the air above the corn. Two close-ups show the gateway and the probe.">
+<img class="radar" id="r1" src="img/radar-bins.svg" width="1800" height="1200" alt=""></div>
+<div class="plate">
+<dl class="in"><div><dt>CO₂</dt><dd>Up to 600 ppm is normal. Between 600 and 1,500, mold may be starting. Above that, act now.</dd></div><div><dt>Temperature</dt><dd>Compare it with the outside air and run fans only when they will help.</dd></div><div><dt>Humidity</dt><dd>Get ahead of condensation before it drips back onto the grain.</dd></div></dl>
+<div class="opt"><b>Inventory</b><p>A radar sensor measures the distance down to the grain surface, so you know what you can sell from the bin without climbing up to look.</p><label class="switch" for="t1"><input type="checkbox" id="t1" checked autocomplete="off"><span></span>Show inventory sensor</label></div><p class="cap">Inventory is an option</p></div><p class="fair"><a class="src" href="https://world-grain.com/articles/10238-monitoring-co2-in-stored-grain">CO₂ ranges: World Grain, 2016</a></p></section>
+
+<style>
+.over{position:relative}.over .txt{display:grid;gap:20px;justify-items:start}
+@media(min-width:1100px){.over .txt{position:relative;z-index:2;width:51%}#piles .art{margin-top:-30%}#warehouses .art{margin-top:-21%}}
+@media(max-width:1099px){.over .txt{margin-bottom:28px}}
+#piles{background:var(--corn);--bg:var(--corn)}
+#warehouses{background:#d9ddd7;--bg:#d9ddd7}
+#why{background:#f3f2ee;--bg:#f3f2ee}
+</style>
+<section id="piles"><div class="over"><div class="txt"><h2><span class="name">Grain piles</span>See under the cover without lifting it.</h2>
+<p class="lede">On a 25-foot pile, a spoiled layer just one foot deep is <a href="https://cropwatch.unl.edu/2018/alternative-grain-storage/">about 13% of the grain</a>. A warning from under the cover tells you when to aerate, mend the cover or move that pile first.</p>
+<a class="lnk" href="#quote">Request a quote for grain piles</a></div>
+<div class="art"><img src="img/piles.svg" width="1800" height="1200" loading="lazy" alt="Cutaway drawing of a covered grain pile. The gateway is clamped to a pole that rises through the cover, and the probe hangs just under the cover above the grain."></div></div>
+<div class="plate solo">
+<dl class="in"><div><dt>CO₂</dt><dd>Up to 600 ppm is normal. Between 600 and 1,500, mold may be starting. Above that, act now.</dd></div><div><dt>Temperature</dt><dd>Spot warm air under the cover after sunny days or a failed fan.</dd></div><div><dt>Humidity</dt><dd>Know when moist air is building up and the pile needs to breathe.</dd></div></dl>
+<p class="cap">One probe, three early warnings</p></div></section>
+
+<section id="warehouses"><div class="over"><div class="txt"><h2><span class="name">Warehouses</span>Know which building to empty first.</h2>
+<p class="lede">Flat storage holds a lot of grain and gives few clues. Compare buildings side by side, then aerate, rotate stock and load out in the right order.</p>
+<a class="lnk" href="#quote">Request a quote for warehouses</a></div>
+<div class="art"><img src="img/warehouse.svg" width="1800" height="1200" loading="lazy" alt="Cutaway drawing of a grain warehouse. The gateway is on the outside of the roof and the probe hangs inside above the grain.">
+<img class="radar" id="r2" src="img/radar-warehouse.svg" width="1800" height="1200" alt=""></div></div>
+<div class="plate">
+<dl class="in"><div><dt>CO₂</dt><dd>Up to 600 ppm is normal. Between 600 and 1,500, mold may be starting. Above that, act now.</dd></div><div><dt>Temperature</dt><dd>Compare it with the outside air and run fans only when they will help.</dd></div><div><dt>Humidity</dt><dd>Get ahead of condensation before it drips back onto the grain.</dd></div></dl>
+<div class="opt"><b>Inventory</b><p>A radar sensor measures the distance down to the grain surface, so you know what you can sell from the building without climbing up to look.</p><label class="switch" for="t2"><input type="checkbox" id="t2" autocomplete="off"><span></span>Show inventory sensor</label></div><p class="cap">Inventory is an option</p></div></section>
+
+<style>
+#barges{background:var(--blue);color:#fff;--bg:var(--blue)}#barges :focus-visible{outline-color:#fff}
+#barges .in{background:#fff;color:#111}
+.trip{margin-top:clamp(28px,4vw,56px)}.trip svg{width:100%;height:auto;overflow:visible}
+#play{background:#fff;color:#111;border-color:#fff;margin-top:6px}#play:hover{background:var(--blue);color:#fff}#stopsv circle{fill:var(--blue);stroke:#fff;stroke-width:3;transition:fill .2s}#stopsv .past{fill:#fff}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.stops button{appearance:none;background:none;border:0;border-top:3px solid #8b9aff;color:#fff;font:600 clamp(16px,1.5vw,21px)/1.2 Archivo,Arial,sans-serif;text-align:left;padding:14px 10px 14px 0;min-height:56px;cursor:pointer}
+.stops button:hover{border-color:#fff}.stops button[aria-pressed=true]{border-top-width:9px;border-color:#fff;padding-top:8px;font-weight:850}
+.now{font-size:clamp(19px,1.8vw,26px);line-height:1.35;font-weight:300;min-height:4.2em;margin-top:18px;max-width:46ch}
+@media(min-width:601px){.stops button{text-align:center;padding-right:0}}
+@media(max-width:600px){.stops{grid-template-columns:1fr 1fr;row-gap:6px}}
+</style>
+<section id="barges"><div class="top"><h2><span class="name">Barges</span>End-to-end voyage management for grain by barge.</h2><div><p class="lede">Every day of delay is a day the cargo can turn. Know where each barge is and how its grain is holding up, so you can choose which to unload first and show the buyer a record of the trip.</p><a class="lnk" href="#quote">Request a quote for barges</a></div></div>
+<div class="art"><img src="img/barge.svg" width="1800" height="1200" loading="lazy" alt="Cutaway drawing of a covered hopper barge pushed by a towboat. The gateway sits on the hatch cover and the probe hangs inside above the grain."></div>
+<div class="trip"><svg viewBox="0 0 1000 150" aria-hidden="true"><path id="river" d="M20 92C130 10 220 20 320 74S520 140 640 78S860 30 980 66" fill="none" stroke="#6074ff" stroke-width="34" stroke-linecap="round"/><path d="M20 92C130 10 220 20 320 74S520 140 640 78S860 30 980 66" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 9"/><g id="stopsv"></g><g id="tug"><rect x="-11" y="-8.500" width="22" height="17" rx="2" fill="#111" stroke="#fff" stroke-width="2.6"/><path d="M4-4.500v9" stroke="#fff" stroke-width="2.600"/></g><g id="hull"><path d="M-26-10.500H20q7 4 7 10.500t-7 10.500H-26z" fill="#f4b824" stroke="#fff" stroke-width="2.8"/><path d="M-10-10.500v21M6-10.500v21" stroke="#fff" stroke-width="2.200"/></g></svg>
+<div class="stops" role="group" aria-label="Stages of the voyage"><button type="button" id="s0" aria-pressed="false">Loading</button><button type="button" id="s1" aria-pressed="true">Under way</button><button type="button" id="s2" aria-pressed="false">Waiting</button><button type="button" id="s3" aria-pressed="false">Unloading</button></div>
+<p class="now" id="now" aria-live="polite">See where the barge is on the river, and how the air above the grain is changing as it travels.</p><button class="btn" type="button" id="play">Play the voyage</button></div>
+<div class="plate solo">
+<dl class="in four"><div><dt>CO₂</dt><dd>Up to 600 ppm is normal. Between 600 and 1,500, mold may be starting. Above that, act now.</dd></div><div><dt>Temperature</dt><dd>See warming in the hold before the hatch is opened.</dd></div><div><dt>Humidity</dt><dd>Know when damp air is building up under the covers.</dd></div><div><dt>Location</dt><dd>Plan unloading and trucks around where the barge really is.</dd></div></dl>
+<p class="cap">Cargo condition and position in one view</p></div></section>
+</main>
+
+<style>
+#dashboard{padding-right:var(--pad)}
+.dash{position:relative;border:6px solid var(--ink);padding:14px;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,3fr);margin-top:clamp(24px,3vw,44px)}
+.sites{background:var(--ink);color:#fff;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;gap:2px}
+.sites p{padding:4px 12px 14px;font-size:15px}
+.sites button{appearance:none;border:0;background:none;color:#fff;font:300 clamp(18px,1.5vw,22px)/1.2 Archivo,Arial,sans-serif;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:8px 12px;cursor:pointer;border-top:1px solid #444}
+.sites button:hover{background:#2a2a2a}.sites button[aria-pressed=true]{background:#fff;color:#111;font-weight:800}
+.st{font:600 14px/1 Archivo,Arial,sans-serif;white-space:nowrap}.st.Critical{background:#d3220f;color:#fff;padding:6px 8px}.st.Watch{background:var(--corn);color:#111;padding:6px 8px}
+.view{padding:clamp(18px,2.6vw,40px);display:grid;gap:clamp(20px,2.4vw,34px);align-content:start}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.head h3{margin:0;font-weight:250;font-stretch:108%;font-size:clamp(32px,3.2vw,48px);line-height:1.05;letter-spacing:-.02em}
+.note{max-width:none;padding:14px 18px;font-weight:600;background:#eee}.note.Critical{background:#d3220f;color:#fff}.note.Watch{background:var(--corn)}
+.next{max-width:none;padding:14px 18px;border:3px solid #111;border-top:0;font-size:17px}.next b{font-weight:800}
+.vals{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.vals dt{font-size:15px;font-weight:600}.vals dd{margin:0;font-size:15px}.vals dd:first-of-type{font-weight:250;font-size:clamp(28px,2.7vw,42px);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.vals .hot dd:last-child{font-weight:700;color:#b51a09}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}.two h4{margin:0 0 10px;font-size:15px;font-weight:600}
+.inv{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:center}.inv svg{width:100%;height:auto}.inv b{display:block;font-weight:850;font-stretch:112%;font-size:clamp(28px,2.5vw,38px);line-height:1.1}.inv span{font-size:15px;line-height:1.4;display:block}
+.trend{position:relative}.trend svg{width:100%;height:130px;overflow:visible}.ax{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+.foot{font-size:15px;max-width:none;border-top:1px solid #bbb;padding-top:14px}
+.sum{margin:clamp(40px,4.5vw,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px)}.sum dt{font-weight:800;font-stretch:110%;font-size:21px;line-height:1.2}.sum dd{margin:8px 0 0;max-width:40ch}
+@media(max-width:1000px){.dash{grid-template-columns:1fr}.sites{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.sites p{grid-column:1/-1}}
+@media(max-width:680px){.vals{grid-template-columns:1fr 1fr}.two,.sum{grid-template-columns:1fr}.dash{padding:8px}}
+@media(max-width:430px){.sites button{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:68px}}
+</style>
+<section id="dashboard"><div class="top"><h2><span class="name">Dashboard</span>Manage your grain like a pro.</h2><div><p class="lede">Early alerts, a clear next step and every site on one screen. The dashboard puts what needs attention first, so you check the right storage before you drive out.</p></div></div>
+<div class="dash"><div class="sites" role="group" aria-label="Sample sites"><p>6 sites, 2 need attention</p><button type="button" id="b0" aria-pressed="true">Bin 3<span class="st Critical">Critical</span></button><button type="button" id="b1" aria-pressed="false">Bin 4<span class="st Watch">Watch</span></button><button type="button" id="b2" aria-pressed="false">Bin 1<span class="st OK">OK</span></button><button type="button" id="b3" aria-pressed="false">Pile 1<span class="st OK">OK</span></button><button type="button" id="b4" aria-pressed="false">Warehouse A<span class="st OK">OK</span></button><button type="button" id="b5" aria-pressed="false">Barge 12<span class="st OK">OK</span></button></div>
+<div class="view" id="view" aria-live="polite"><div class="head"><h3 id="v-n"></h3><span id="v-s"></span></div><div><p class="note" id="v-a"></p><p class="next" id="v-x"></p></div><dl class="vals" id="v-v"></dl>
+<div class="two"><div><h4 id="v-ih"></h4><div class="inv"><svg id="v-i" viewBox="0 0 130 110" aria-hidden="true"></svg><div><b id="v-p"></b><span id="v-q"></span></div></div></div>
+<div class="trend"><h4 id="v-th"></h4><svg id="v-t" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true"></svg><div class="ax"><span>48 hours ago</span><span>Now</span></div></div></div>
+<p class="foot" id="v-f"></p></div><p class="cap">Illustration with sample data</p></div>
+<dl class="sum"><div><dt>Smart grain handling</dt><dd>Know when to run the fans, which grain to move first and what can safely wait.</dd></div><div><dt>Storage monitoring</dt><dd>Readings every hour, day and night, so a change shows up the same day rather than at the next visit.</dd></div><div><dt>Logistics optimization</dt><dd>Plan sales, trucks and barges around what is really in store and where it is.</dd></div></dl></section>
+
+<style>
+#product{background:#dfe3ff;--bg:#dfe3ff;padding-right:var(--pad)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:clamp(20px,2.4vw,36px)}.bar h2.name{margin:0 auto 0 0}
+.pickers{display:flex}.pickers button{appearance:none;background:none;border:3px solid #111;color:#111;font:600 16px/1 Archivo,Arial,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}.pickers button+button{border-left:0}.pickers button[aria-pressed=true]{background:#111;color:#fff;font-weight:800}.pickers button:hover:not([aria-pressed=true]){background:#fff}
+.slides{display:flex;gap:60px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5.4vw,84px);align-items:center}
+#product figure{justify-items:center;align-content:center;gap:22px}#product figure img{width:100%;height:auto}#product figcaption{font-size:15px}
+#product h3{margin:0;font-weight:850;font-stretch:105%;font-size:clamp(32px,3.6vw,58px);line-height:1.02;letter-spacing:-.03em;text-wrap:wrap}#product h3 i{font-style:normal;display:inline-block}.facts{display:grid;gap:15px;margin-top:clamp(22px,2.2vw,34px);font-size:clamp(17px,1.35vw,20px);line-height:1.5}.facts b{font-weight:750}
+@media(max-width:900px){.slide{grid-template-columns:1fr;align-content:start}}@media(max-width:480px){.pickers{width:100%}.pickers button{flex:1;padding:0 10px}}
+</style>
+<section id="product"><div class="bar"><h2 class="name">The product</h2><div class="pickers" role="group" aria-label="Choose a kit"><button type="button" id="k0" aria-pressed="true">Standard kit</button><button type="button" id="k1" aria-pressed="false">With inventory</button></div></div>
+<div class="slides" id="slides" tabindex="0" role="region" aria-label="Product kits, scroll sideways"><div class="slide"><figure><img src="img/kit.webp" width="1560" height="838" loading="lazy" alt="The Hyperloom kit: a grey weatherproof box with a solar panel on top and two metal connectors on the end, beside a coiled black cable that ends in the metal sensor probe"><figcaption>Early design, shown before release</figcaption></figure>
+<div><h3><i>One box.</i> <i>One probe.</i> <i>That is the kit.</i></h3><div class="facts">
+<p><b>Magnets hold it on.</b> It grips a steel roof from the outside.</p>
+<p><b>Solar keeps it charged.</b> No power to run.</p>
+<p><b>Cellular sends the readings.</b> No Wi-Fi, no router.</p>
+<p><b>CO₂, temperature and humidity.</b> In tests with other makers’ sensors, CO₂ usually showed spoilage <a href="https://world-grain.com/articles/10238-monitoring-co2-in-stored-grain">three to five weeks sooner</a> than sight, smell or temperature.</p>
+<p><b>Built to cost a fraction of cables.</b> That is the goal we design to. Contact us for early pricing.</p></div></div></div>
+<div class="slide"><figure><img src="img/kit-inventory.webp" width="1800" height="703" loading="lazy" alt="The inventory kit: the same grey solar box beside a round metal lid flange with bolts. A cable runs through the flange to a larger cylindrical sensor, with a thin steel safety wire alongside."><figcaption>Early design, shown before release</figcaption></figure>
+<div><h3><i>Add inventory.</i> <i>Know what you have.</i></h3><div class="facts">
+<p><b>See how full it is.</b> Radar measures the distance down to the grain surface, so there is no need to climb up and look.</p>
+<p><b>One sensor, both jobs.</b> The same housing reads the air through a vented ring, so it takes the place of the standard probe.</p>
+<p><b>The same box.</b> It plugs into the same connector and shares the solar power and cellular link.</p>
+<p><b>Made to stay up.</b> A sealed flange bolts to the lid, and a steel safety wire backs up the cable.</p>
+<p><b>For bins and warehouses.</b> <a href="#quote">Ask us about adding inventory</a> to your sites.</p></div></div></div></div></section>
+
+<style>
+#quote{background:var(--ink);color:#fff;padding-right:var(--pad);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px clamp(36px,6vw,110px)}
+#quote .txt{display:grid;gap:22px;align-content:start}.mail{border:6px solid #fff;padding:clamp(24px,4vw,60px);display:grid;gap:14px;justify-items:start;align-content:center}.mail p{font-size:clamp(18px,1.4vw,21px)}.mail a{font-weight:850;font-stretch:108%;font-size:clamp(25px,3.7vw,54px);line-height:1.15;letter-spacing:-.02em;text-underline-offset:.16em;text-decoration-thickness:3px;padding:6px 0}
+#quote :focus-visible{outline-color:#8b9aff}#quote .btn{background:#fff;color:#111;border-color:#fff;margin-top:14px}#quote .btn:hover{background:#111;color:#fff}
+footer{background:#fff;padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;font-size:15px}footer img{height:52px;width:auto;margin-right:auto}
+@media(max-width:900px){#quote{grid-template-columns:1fr}}@media(max-width:520px){nav .btn{padding:0 13px}}
+</style>
+<section id="quote"><div class="txt"><h2><span class="name">Request a quote</span>Tell us what you store or move.</h2><p class="lede">The grain monitor is not on sale yet. Tell us if you are interested in the Hyperloom grain monitor and how many bins or sites you have, and we will reply with pricing and availability.</p></div>
+<div class="mail"><p>Contact Us at:</p><a href="mailto:info@hyperloom.tech?subject=Hyperloom%20grain%20monitor">info@hyperloom.tech</a><button class="btn" type="button" id="copy">Copy email address</button></div></section>
+<footer><img src="img/logo.png" width="1200" height="303" alt="Hyperloom Technologies"><a class="lnk" href="#top">Back to top</a><span>© 2026 Hyperloom Technologies</span></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// cable: lowers the probe as the page scrolls
+const c=$('cable'),gw=$('gw'),main=$('top'),wide=matchMedia('(min-width:1100px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let x=0,y0=0,end=0,rest=0,cur=0,raf=0;
+const goal=()=>{if(!wide.matches)return rest;const t=scrollY+innerHeight*.5-main.offsetTop-y0;return Math.max(rest,Math.min(t,end))};
+const step=()=>{raf=0;const g=goal();cur=calm.matches?g:cur+(g-cur)*.16;if(Math.abs(g-cur)<.6)cur=g;c.style.height=cur+'px';if(cur!==g)raf=requestAnimationFrame(step)};
+const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+const size=()=>{const m=main.getBoundingClientRect(),r=gw.getBoundingClientRect(),h=gw.closest('.show').getBoundingClientRect();x=r.left-m.left+r.width*.3723;y0=r.bottom-m.top-3;
+const ph=c.firstElementChild.getBoundingClientRect().height;c.style.left=x+'px';c.style.top=y0+'px';rest=wide.matches?Math.max(14,innerHeight*.5-main.offsetTop-y0):Math.max(12,h.bottom-r.bottom-ph-14);end=m.height-y0-ph-60;cur=goal();c.style.height=cur+'px'};
+size();addEventListener('load',size);addEventListener('resize',size);addEventListener('scroll',go,{passive:true});const ro=new ResizeObserver(size);ro.observe(main);
+// loss calculator
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US'),calc=()=>{const b=+$('c-b').value,p=+$('c-p').value,l=+$('c-l').value;$('o-b').textContent=b.toLocaleString('en-US')+' bushels';$('o-p').textContent='$'+p.toFixed(2);$('o-l').textContent=l+'%';$('o-c').textContent=usd(b*p*l/100);$('o-t').textContent=`That is out of ${usd(b*p)} of grain. Every 1% you save is worth ${usd(b*p/100)}.`};
+for(const i of ['c-b','c-p','c-l'])$(i).addEventListener('input',calc);calc();
+// radar option
+for(const [a,b] of [['t1','r1'],['t2','r2']]){const f=()=>$(b).classList.toggle('on',$(a).checked);$(a).addEventListener('change',f);f()}
+// voyage
+const say=['Start the trip with a record of the grain’s condition as it goes aboard.','See where the barge is on the river, and how the air above the grain is changing as it travels.','Stuck at a lock or a fleeting area? See whether the cargo can wait, or needs to move up the line.','Unload the barge that needs it most first, with the trip’s readings ready if quality is questioned.'],river=$('river'),len=river.getTotalLength(),
+// each stop sits directly above its label
+at=[125,375,625,875].map(x=>{let a=0,b=len;for(let i=0;i<30;i++){const m=(a+b)/2;river.getPointAtLength(m).x<x?a=m:b=m}return a/len});
+// every piece sits on the river itself: its two ends are points on the path, so it steers through each bend
+const put=(el,mid,half)=>{const p=river.getPointAtLength(mid-half),q=river.getPointAtLength(mid+half);el.setAttribute('transform',`translate(${(p.x+q.x)/2} ${(p.y+q.y)/2}) rotate(${Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI})`)};
+$('stopsv').innerHTML=at.map(a=>{const p=river.getPointAtLength(len*a);return `<circle cx="${p.x}" cy="${p.y}" r="7"/>`}).join('');
+let pos=len*at[1],stage=-1,sail=0;
+const place=s=>{pos=s;put($('hull'),s,24);put($('tug'),s-40,9);[...$('stopsv').children].forEach((c,k)=>c.classList.toggle('past',s>=len*at[k]-1))};
+const mark=i=>{if(i===stage)return;stage=i;$('now').textContent=say[i];for(let k=0;k<4;k++)$('s'+k).setAttribute('aria-pressed',k===i)};
+const cruise=(to,ms)=>new Promise(done=>{cancelAnimationFrame(sail);if(calm.matches){place(to);return done()}const from=pos;let t0;const f=t=>{t0??=t;const u=Math.min(1,(t-t0)/ms),k=u<.5?2*u*u:1-(2-2*u)**2/2;place(from+(to-from)*k);u<1?sail=requestAnimationFrame(f):done()};sail=requestAnimationFrame(f)});
+let trip=0;
+for(let k=0;k<4;k++)$('s'+k).addEventListener('click',()=>{trip++;$('play').textContent='Play the voyage';mark(k);const d=Math.abs(len*at[k]-pos);cruise(len*at[k],700+d*4)});
+$('play').addEventListener('click',async()=>{const id=++trip;if($('play').textContent==='Stop'){cancelAnimationFrame(sail);$('play').textContent='Play the voyage';return}$('play').textContent='Stop';cancelAnimationFrame(sail);place(len*at[0]);mark(0);
+for(let k=1;k<4;k++){await new Promise(r=>setTimeout(r,calm.matches?2200:1500));if(id!==trip)return;if(k===1)mark(k);await cruise(len*at[k],700+len*(at[k]-at[k-1])*8);if(id!==trip)return;mark(k)}$('play').textContent='Play the voyage'});
+place(pos);mark(1);
+// dashboard illustration: sample data only
+const D=[
+{n:'Bin 3',s:'Critical',k:'bin',g:'Soybeans, stored 34 days',a:'CO₂ is up 1,320 ppm in 48 hours. This can mean mold or insect activity is starting.',x:'Run the fans tonight from 9 PM to 6 AM, when the air is cool and dry. Check CO₂ again tomorrow.',v:['58°F','79%','1,840 ppm','14.1%'],w:['Up 6°F in 24 hours','Condensation risk','Up 1,320 in 48 hours','Above 13% safe limit'],h:[0,1,2,3],p:72,q:'21,600 of 30,000 bushels',c:[520,540,590,680,830,1050,1310,1590,1840],f:'Last reading 12 minutes ago. Battery 84%.'},
+{n:'Bin 4',s:'Watch',k:'bin',g:'Wheat, stored 92 days',a:'CO₂ has been rising for three days. Keep an eye on it.',x:'Take a sample at the next visit and plan to sell this bin before the others.',v:['52°F','68%','760 ppm','13.4%'],w:['Up 2°F in 24 hours','Dew point 42°F','Rising for 3 days','Safe up to 13.5%'],h:[2],p:45,q:'9,800 of 21,800 bushels',c:[590,600,625,640,665,690,710,735,760],f:'Last reading 25 minutes ago. Battery 77%.'},
+{n:'Bin 1',s:'OK',k:'bin',g:'Corn, stored 41 days',a:'Holding well.',x:'Leave the fans off. The grain is cool and steady.',v:['41°F','58%','470 ppm','14.2%'],w:['Steady for 24 hours','Dew point 27°F','Normal','Safe up to 15%'],h:[],p:88,q:'28,500 of 32,400 bushels',c:[465,470,460,468,475,470,464,472,470],f:'Last reading 8 minutes ago. Battery 91%.'},
+{n:'Pile 1',s:'OK',k:'pile',t:['Site','Covered pile','Probe under the cover'],g:'Corn, covered 26 days',a:'Holding well.',x:'Leave the cover sealed and check again after the next rain.',v:['46°F','64%','540 ppm','14.4%'],w:['Steady for 24 hours','Dew point 33°F','Normal','Safe up to 15%'],h:[],c:[530,535,545,538,532,540,546,541,540],f:'Last reading 41 minutes ago. Battery 88%.'},
+{n:'Warehouse A',s:'OK',k:'shed',g:'Wheat, stored 60 days',a:'Holding well.',x:'This building can wait while others load out.',v:['49°F','57%','480 ppm','12.8%'],w:['Steady for 24 hours','Dew point 34°F','Normal','Safe up to 13.5%'],h:[],p:61,q:'61,000 of 100,000 bushels',c:[485,478,480,476,482,488,481,479,480],f:'Last reading 33 minutes ago. Battery 95%.'},
+{n:'Barge 12',s:'OK',k:'barge',g:'Soybeans, under way',a:'On its way, conditions steady.',x:'Keep its unloading slot. There is no need to move it up.',v:['55°F','62%','510 ppm','12.4%'],w:['Steady for 24 hours','Dew point 41°F','Normal','Safe up to 13%'],h:[],t:['Location','River mile 448','Second of four stages'],c:[500,505,512,508,503,509,514,511,510],f:'Last reading 52 minutes ago. Battery 82%.'}];
+const SH={bin:['M20 38L65 8L110 38V104H20z',38,104,'M12 40L65 6L118 40'],shed:['M6 50L65 22L124 50V104H6z',50,104,'M1 53L65 20L129 53'],barge:['M10 44H120V92H10z',44,92,'M2 58H10M120 58H128V84L116 100H14L2 84V58M8 44L65 34L122 44'],pile:['M6 100L16 78L65 34L114 78L124 100z',34,100,'M65 34V8M52 14h13v16h-13z']};
+const pick=i=>{const d=D[i],z=SH[d.k];$('v-n').textContent=d.n;$('v-s').textContent=d.g;$('v-a').textContent=d.a;$('v-a').className='note '+d.s;$('v-x').innerHTML='<b>Next step:</b> '+d.x;
+$('v-v').innerHTML=['Temperature','Humidity','CO₂','Est. moisture'].map((l,j)=>`<div class="${d.h.includes(j)?'hot':''}"><dt>${l}</dt><dd>${d.v[j]}</dd><dd>${d.w[j]}</dd></div>`).join('');
+const y=d.p?z[2]-(z[2]-z[1])*d.p/100:z[1];
+$('v-i').innerHTML=`<clipPath id="lv"><path d="${z[0]}"/></clipPath><rect x="0" y="${y}" width="130" height="110" fill="${d.p?'#f4b824':'#eee'}" clip-path="url(#lv)"/><path d="${z[0]}" fill="none" stroke="#111" stroke-width="3"/><path d="${z[3]}" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>`;
+$('v-ih').textContent=d.p?'Inventory by radar':d.t[0];$('v-p').textContent=d.p?d.p+'% full':d.t[1];$('v-q').textContent=d.q||d.t[2];
+$('v-th').textContent=`CO₂ over 48 hours, from ${d.c[0].toLocaleString('en-US')} to ${d.c[8].toLocaleString('en-US')} ppm`;
+const Y=v=>126-v/2000*122,pt=d.c.map((v,k)=>`${k*75} ${Y(v)}`),hot=d.s==='Critical'?'#d3220f':'#111';
+$('v-t').innerHTML=`<rect x="0" y="${Y(600)}" width="600" height="${Y(400)-Y(600)}" fill="#e6e6e6"/><path d="M0 126H600" stroke="#111" vector-effect="non-scaling-stroke"/><path d="M${pt.join('L')}" fill="none" stroke="${hot}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+$('v-f').textContent=d.f+' Shaded band: normal CO₂ for stored grain, 400 to 600 ppm.';
+D.forEach((_,k)=>$('b'+k).setAttribute('aria-pressed',k===i))};
+D.forEach((_,k)=>$('b'+k).addEventListener('click',()=>pick(k)));pick(0);
+// product slider: a native sideways scroller, with buttons and arrow keys
+const sl=$('slides'),kits=[...sl.children],show=i=>sl.scrollTo({left:kits[i].offsetLeft-kits[0].offsetLeft,behavior:calm.matches?'auto':'smooth'}),now=()=>Math.round(sl.scrollLeft/(kits[1].offsetLeft-kits[0].offsetLeft));
+for(const i of [0,1])$('k'+i).addEventListener('click',()=>show(i));
+sl.addEventListener('scroll',()=>{const n=now();for(const i of [0,1])$('k'+i).setAttribute('aria-pressed',i===n)},{passive:true});
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(e.key==='ArrowRight'?1:0)}});
+// contact
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText('info@hyperloom.tech');b.textContent='Copied'}catch{b.textContent='Select the address to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)});
+}
+</script>
+</body></html>
