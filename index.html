@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Hyperloom grain monitoring</title>
-<meta name="description" content="Hyperloom designs sensors for industrial monitoring and logistics. Coming soon: grain monitoring for bins, piles, warehouses and barges.">
+<html lang="en"><head><meta charset="utf-8"><title>Wireless grain monitoring for bins, piles and barges | Hyperloom</title>
+<meta name="description" content="Coming soon: a wireless, solar-powered grain monitor for bins, piles, warehouses and barges. Early alerts from CO₂, temperature and humidity readings.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://hyperloom.tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyperloom Technologies">
+<meta property="og:url" content="https://hyperloom.tech/">
+<meta property="og:title" content="Wireless grain monitoring for bins, piles and barges | Hyperloom">
+<meta property="og:description" content="Coming soon: a wireless, solar-powered grain monitor for bins, piles, warehouses and barges. Early alerts from CO₂, temperature and humidity readings.">
+<meta property="og:image" content="https://hyperloom.tech/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Hyperloom logo and the words Wireless grain monitoring, beside a grey solar-powered box and its sensor probe on a coiled cable">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hyperloom.tech/#org", "name": "Hyperloom Technologies", "alternateName": "Hyperloom", "url": "https://hyperloom.tech/", "logo": "https://hyperloom.tech/android-chrome-512x512.png", "email": "info@hyperloom.tech", "description": "Hyperloom designs sensors for industrial monitoring and logistics."}, {"@type": "WebSite", "@id": "https://hyperloom.tech/#site", "url": "https://hyperloom.tech/", "name": "Hyperloom", "publisher": {"@id": "https://hyperloom.tech/#org"}}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -54,10 +67,10 @@ main{position:relative}
 @media(max-width:1099px){.hero{grid-template-columns:1fr;min-height:0}.show{height:430px}.show img{height:270px;top:20px}.cable img{width:26px}.cable{width:5px;margin-left:-2.5px}.hero h1{max-width:none}.say{gap:56px}}
 </style>
 <div class="hero"><div class="say"><h1>We design sensors for industrial monitoring and logistics.</h1>
-<div><p>Our grain monitor is coming soon. Get an early alert when stored grain starts to turn, while there is still time to act, from a system designed to cost less than grain cables.</p>
+<div><p>Our wireless grain monitor is coming soon. Get an early alert when stored grain starts to turn, while there is still time to act, from a system designed to cost less than grain cables.</p>
 <div class="acts"><a class="btn" href="#quote">Request a quote</a><a class="lnk" href="#why">See how it compares</a></div></div></div>
 <div class="show"><img id="gw" src="img/gateway.webp" width="330" height="907" alt="Hyperloom gateway: a grey weatherproof box with a solar panel on its face, a short antenna on top and a cable leaving the bottom"></div>
-<p class="tag">Early design, shown before release</p></div>
+<p class="tag">Designed in the USA</p></div>
 <div class="cable" id="cable" aria-hidden="true"><img src="img/probe.webp" width="156" height="480" alt=""></div>
 
 <style>
@@ -99,7 +112,7 @@ main{position:relative}
 @media(max-width:900px){.calc{grid-template-columns:1fr}}
 </style>
 <section id="worth"><div class="top"><h2><span class="name">Cost of spoilage</span>What would one bad spot cost you?</h2><div><p class="lede">Put in your own numbers. Then weigh the result against the price of finding out early.</p></div></div>
-<div class="calc"><div class="ins"><label for="c-b">Grain in store<output id="o-b" for="c-b">30,000 bushels</output><input type="range" id="c-b" min="5000" max="500000" step="5000" value="30000"></label><label for="c-p">Price per bushel<output id="o-p" for="c-p">$4.00</output><input type="range" id="c-p" min="2" max="14" step="0.25" value="4"></label><label for="c-l">Share lost or badly discounted<output id="o-l" for="c-l">5%</output><input type="range" id="c-l" min="1" max="30" step="1" value="5"></label></div>
+<div class="calc"><div class="ins"><label for="c-b">Grain in store<output id="o-b" for="c-b">30,000 bushels</output><input type="range" id="c-b" min="5000" max="500000" step="5000" value="30000"></label><label for="c-p">Price per bushel<output id="o-p" for="c-p">$4.00</output><input type="range" id="c-p" min="2" max="9" step="0.25" value="4"></label><label for="c-l">Share lost or badly discounted<output id="o-l" for="c-l">5%</output><input type="range" id="c-l" min="1" max="30" step="1" value="5"></label></div>
 <div class="outs" aria-live="polite"><p class="big"><b id="o-c">$6,000</b> lost on one storage</p><p id="o-t">That is out of $120,000 of grain. Every 1% you save is worth $1,200.</p></div></div>
 <p class="fair">This is simple arithmetic on your numbers, not a promise of savings.</p></section>
 
@@ -200,14 +213,14 @@ main{position:relative}
 @media(max-width:900px){.slide{grid-template-columns:1fr;align-content:start}}@media(max-width:480px){.pickers{width:100%}.pickers button{flex:1;padding:0 10px}}
 </style>
 <section id="product"><div class="bar"><h2 class="name">The product</h2><div class="pickers" role="group" aria-label="Choose a kit"><button type="button" id="k0" aria-pressed="true">Standard kit</button><button type="button" id="k1" aria-pressed="false">With inventory</button></div></div>
-<div class="slides" id="slides" tabindex="0" role="region" aria-label="Product kits, scroll sideways"><div class="slide"><figure><img src="img/kit.webp" width="1560" height="838" loading="lazy" alt="The Hyperloom kit: a grey weatherproof box with a solar panel on top and two metal connectors on the end, beside a coiled black cable that ends in the metal sensor probe"><figcaption>Early design, shown before release</figcaption></figure>
+<div class="slides" id="slides" tabindex="0" role="region" aria-label="Product kits, scroll sideways"><div class="slide"><figure><img src="img/kit.webp" width="1560" height="838" loading="lazy" alt="The Hyperloom kit: a grey weatherproof box with a solar panel on top and two metal connectors on the end, beside a coiled black cable that ends in the metal sensor probe"></figure>
 <div><h3><i>One box.</i> <i>One probe.</i> <i>That is the kit.</i></h3><div class="facts">
 <p><b>Magnets hold it on.</b> It grips a steel roof from the outside.</p>
 <p><b>Solar keeps it charged.</b> No power to run.</p>
 <p><b>Cellular sends the readings.</b> No Wi-Fi, no router.</p>
 <p><b>CO₂, temperature and humidity.</b> In tests with other makers’ sensors, CO₂ usually showed spoilage <a href="https://world-grain.com/articles/10238-monitoring-co2-in-stored-grain">three to five weeks sooner</a> than sight, smell or temperature.</p>
 <p><b>Built to cost a fraction of cables.</b> That is the goal we design to. Contact us for early pricing.</p></div></div></div>
-<div class="slide"><figure><img src="img/kit-inventory.webp" width="1800" height="703" loading="lazy" alt="The inventory kit: the same grey solar box beside a round metal lid flange with bolts. A cable runs through the flange to a larger cylindrical sensor, with a thin steel safety wire alongside."><figcaption>Early design, shown before release</figcaption></figure>
+<div class="slide"><figure><img src="img/kit-inventory.webp" width="1800" height="703" loading="lazy" alt="The inventory kit: the same grey solar box beside a round metal lid flange with bolts. A cable runs through the flange to a larger cylindrical sensor, with a thin steel safety wire alongside."></figure>
 <div><h3><i>Add inventory.</i> <i>Know what you have.</i></h3><div class="facts">
 <p><b>See how full it is.</b> Radar measures the distance down to the grain surface, so there is no need to climb up and look.</p>
 <p><b>One sensor, both jobs.</b> The same housing reads the air through a vented ring, so it takes the place of the standard probe.</p>
@@ -217,14 +230,14 @@ main{position:relative}
 
 <style>
 #quote{background:var(--ink);color:#fff;padding-right:var(--pad);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px clamp(36px,6vw,110px)}
-#quote .txt{display:grid;gap:22px;align-content:start}.mail{border:6px solid #fff;padding:clamp(24px,4vw,60px);display:grid;gap:14px;justify-items:start;align-content:center}.mail p{font-size:clamp(18px,1.4vw,21px)}.mail a{font-weight:850;font-stretch:108%;font-size:clamp(25px,3.7vw,54px);line-height:1.15;letter-spacing:-.02em;text-underline-offset:.16em;text-decoration-thickness:3px;padding:6px 0}
+#quote .txt{display:grid;gap:22px;align-content:start}.mail{border:6px solid #fff;padding:clamp(24px,4vw,60px);display:grid;gap:14px;justify-items:start;align-content:center}.mail p{font-size:clamp(18px,1.4vw,21px)}.mail .hint{font-size:17px}.mail a{font-weight:850;font-stretch:108%;font-size:clamp(25px,3.7vw,54px);line-height:1.15;letter-spacing:-.02em;text-underline-offset:.16em;text-decoration-thickness:3px;padding:6px 0}
 #quote :focus-visible{outline-color:#8b9aff}#quote .btn{background:#fff;color:#111;border-color:#fff;margin-top:14px}#quote .btn:hover{background:#111;color:#fff}
 footer{background:#fff;padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;font-size:15px}footer img{height:52px;width:auto;margin-right:auto}
 @media(max-width:900px){#quote{grid-template-columns:1fr}}@media(max-width:520px){nav .btn{padding:0 13px}}
 </style>
 <section id="quote"><div class="txt"><h2><span class="name">Request a quote</span>Tell us what you store or move.</h2><p class="lede">The grain monitor is not on sale yet. Tell us if you are interested in the Hyperloom grain monitor and how many bins or sites you have, and we will reply with pricing and availability.</p></div>
-<div class="mail"><p>Contact Us at:</p><a href="mailto:info@hyperloom.tech?subject=Hyperloom%20grain%20monitor">info@hyperloom.tech</a><button class="btn" type="button" id="copy">Copy email address</button></div></section>
-<footer><img src="img/logo.png" width="1200" height="303" alt="Hyperloom Technologies"><a class="lnk" href="#top">Back to top</a><span>© 2026 Hyperloom Technologies</span></footer>
+<div class="mail"><p>Contact Us at:</p><a href="mailto:info@hyperloom.tech?subject=Quote%20request%3A%20Hyperloom%20grain%20monitor&amp;body=Hello%20Hyperloom%2C%0D%0A%0D%0AI%20am%20interested%20in%20the%20grain%20monitor.%20Please%20send%20me%20pricing%20and%20availability.%0D%0A%0D%0AWhat%20I%20store%20grain%20in%20%28bins%2C%20piles%2C%20warehouses%2C%20barges%29%3A%0D%0AHow%20many%20bins%20or%20sites%3A%0D%0AType%20of%20grain%3A%0D%0ALocation%3A%0D%0ADo%20you%20use%20grain%20cables%20today%20%28yes%20or%20no%29%3A%0D%0AInterested%20in%20radar%20inventory%20%28yes%20or%20no%29%3A%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0APhone%3A%0D%0A">info@hyperloom.tech</a><p class="hint">The address opens an email with a few short questions to fill in.</p><button class="btn" type="button" id="copy">Copy email address</button></div></section>
+<footer><img src="img/logo.png" width="1200" height="303" alt="Hyperloom Technologies"><a class="lnk" href="#top">Back to top</a><span>© 2026 Hyperloom Technologies, USA</span></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
